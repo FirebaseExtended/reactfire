@@ -19,8 +19,7 @@ npm run build
 TARBALL=$(npm pack . | tail -n 1)
 mv $TARBALL reactfire.tgz
 
-echo "npm publish \$(dirname \"\$0\")/reactfire.tgz --registry https://wombat-dressing-room.appspot.com --tag $NPM_TAG" > ./publish.sh
-chmod +x ./publish.sh
+printf '%s\n' "$NPM_TAG" > ./npm-tag.txt
 
 echo "tar -xzvf \$(dirname \"\$0\")/reactfire.tgz && rsync -a package/ ./" > ./unpack.sh
 chmod +x ./unpack.sh
